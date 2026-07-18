@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from "react";
+import React from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Layout from "./Component/Layout/Layout.jsx";
 import Home from "./Component/Home/Home.jsx";
@@ -11,7 +11,6 @@ import Login from "./Component/Login/Login.jsx";
 import NotFound from "./Component/NotFound/NotFound.jsx";
 import ProductDetails from "./Component/ProductDetails/ProductDetails.jsx";
 import CounterContextProvider from "./Context/CounterContext.js";
-import { UserContext } from "./Context/UserContext.js";
 import ProtectedRoute from "./Component/ProtectedRoute/ProtectedRoute.jsx";
 import { Toaster } from "react-hot-toast";
 
@@ -77,13 +76,6 @@ export default function App() {
       ],
     },
   ]);
-  let { setUserToken } = useContext(UserContext);
-  useEffect(() => {
-    if (localStorage.getItem("userToken")) {
-      setUserToken(localStorage.getItem("userToken"));
-    }
-  }, [setUserToken]);
-
   return (
     <>
       <CounterContextProvider>
