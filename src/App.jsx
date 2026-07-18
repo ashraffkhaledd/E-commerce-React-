@@ -82,7 +82,7 @@ export default function App() {
     if (localStorage.getItem("userToken")) {
       setUserToken(localStorage.getItem("userToken"));
     }
-  }, []);
+  }, [setUserToken]);
 
   return (
     <>
