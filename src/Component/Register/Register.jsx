@@ -54,8 +54,11 @@ export default function Register() {
       phone: "",
     },
     validationSchema,
+    validateOnMount: true,
     onSubmit: registerSubmit,
   });
+
+  const isFormValid = formik.isValid && formik.dirty;
 
   return (
     <>
@@ -69,8 +72,9 @@ export default function Register() {
           <input
             onBlur={formik.handleBlur}
             onChange={formik.handleChange}
+            value={formik.values.name}
             type="text"
-            id="text"
+            id="name"
             name="name"
             className="form-control mb-3"
           />
@@ -82,6 +86,7 @@ export default function Register() {
           <input
             onBlur={formik.handleBlur}
             onChange={formik.handleChange}
+            value={formik.values.email}
             type="email"
             id="email"
             name="email"
@@ -97,6 +102,7 @@ export default function Register() {
           <input
             onBlur={formik.handleBlur}
             onChange={formik.handleChange}
+            value={formik.values.password}
             type="password"
             id="password"
             name="password"
@@ -114,6 +120,7 @@ export default function Register() {
           <input
             onBlur={formik.handleBlur}
             onChange={formik.handleChange}
+            value={formik.values.rePassword}
             type="password"
             id="rePassword"
             name="rePassword"
@@ -130,6 +137,7 @@ export default function Register() {
           <input
             onBlur={formik.handleBlur}
             onChange={formik.handleChange}
+            value={formik.values.phone}
             type="tel"
             id="phone"
             name="phone"
@@ -145,14 +153,14 @@ export default function Register() {
             </button>
           ) : (
             <button
-              disabled={!(formik.isValid && formik.dirty)}
+              disabled={!isFormValid}
               type="submit"
               className="btn bg-success text-light"
             >
               Register
             </button>
           )}
-          <Link className="btn btn-success ms-2" to={"/register"}>
+          <Link className="btn btn-success ms-2" to={"/login"}>
             login Now
           </Link>
         </form>
