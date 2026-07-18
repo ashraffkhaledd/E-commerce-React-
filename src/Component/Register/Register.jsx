@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import * as Yup from "yup";
-import style from "./Register.module.css";
 import { useFormik } from "formik";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";

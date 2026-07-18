@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 
 import FeaturedProducts from "../FeaturedProducts/FeaturedProducts.jsx";
 import MainSlider from "../MainSlider/MainSlider.jsx";

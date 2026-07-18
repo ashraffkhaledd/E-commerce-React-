@@ -1,5 +1,5 @@
 import axios from "axios";
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { CartContext } from "../../Context/CartContext";
@@ -19,7 +19,7 @@ export default function FeaturedProducts() {
     }
   }
 
-  let { data, isLoading, isError, isFetching } = useQuery({
+  let { data, isLoading } = useQuery({
     queryKey: ["featuredProducts"],
     queryFn: getProducts,
     // cacheTime: 3000,

@@ -26,7 +26,7 @@ export default function ProductDetails() {
 
   useEffect(() => {
     getProductDetails(id);
-  }, []);
+  }, [id]);
 
   return (
     <>

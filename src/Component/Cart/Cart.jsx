@@ -1,6 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
 
-import style from "./Cart.module.css";
 import { CartContext } from "../../Context/CartContext";
 
 export default function Cart() {
@@ -10,12 +9,6 @@ export default function Cart() {
   const [cart, setcart] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  async function getItems() {
-    let { data } = await getCartItems();
-    // console.log(data);
-    setcart(data);
-    setLoading(false);
-  }
   async function deleteItem(id) {
     setLoading(true);
     let { data } = await deleteCartItems(id);
@@ -34,8 +27,14 @@ export default function Cart() {
   }
 
   useEffect(() => {
-    getItems();
-  }, []);
+    async function loadItems() {
+      let { data } = await getCartItems();
+      setcart(data);
+      setLoading(false);
+    }
+
+    loadItems();
+  }, [getCartItems]);
 
   return (
     <>

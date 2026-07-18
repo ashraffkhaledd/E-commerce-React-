@@ -1,6 +1,5 @@
 import React from "react";
 import logo from "../../Assets/FreshCart.jpeg";
-import style from "./Navbar.module.css";
 import { Link, useNavigate } from "react-router-dom";
 import { useContext } from "react";
 import { UserContext } from "../../Context/UserContext";
